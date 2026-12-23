@@ -24,8 +24,8 @@ try {
     $mail->isSMTP();                                            //Send using SMTP
     $mail->Host       = 'email-smtp.ap-south-1.amazonaws.com';                     //Set the SMTP server to send through
     $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-    $mail->Username   = 'AKIAW4TU6QW53IQQI5PJ';                     //SMTP username
-    $mail->Password   = 'vU8+WUoimZYZHQ1EP24W0+BoEXjQKsBUi0Kz8Pb5';                               //SMTP password
+    $mail->Username   = '';                     //SMTP username
+    $mail->Password   = '';                               //SMTP password
     //$mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
     //$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->SMTPSecure = 'ssl';
