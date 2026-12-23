@@ -1,0 +1,10 @@
+config_db.php
+company/*/attachments/
+company/*/pdf_files/
+company/*/backup/
+*.sql
+*.sql.gz
+*.log
+*.tar.gz
+.env
+.DS_Store

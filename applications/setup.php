@@ -1,0 +1,105 @@
+<?php
+/**********************************************************************
+    30122017::Ticket#527: Export transactions to Tally XML format
+    17042018::Ticket#663: Text Message Management interface
+    19042018::Ticket#672: E-Mail management interface
+***********************************************************************/
+class setup_app extends application
+{
+	function setup_app()
+	{
+		$this->application("system", _($this->help_context = "&Configuration"));
+
+		$this->add_module(_("Company Setup"));
+		$this->add_lapp_function(0, _("&Company Setup"),
+			"admin/company_preferences.php?", 'SA_SETUPCOMPANY', MENU_SETTINGS);
+		$this->add_lapp_function(0, _("&User Accounts Setup"),
+			"admin/users.php?", 'SA_USERS', MENU_SETTINGS);
+		$this->add_lapp_function(0, _("&Access Setup"),
+			"admin/security_roles.php?", 'SA_SECROLES', MENU_SETTINGS);
+		$this->add_lapp_function(0, _("&Display Setup"),
+			"admin/display_prefs.php?", 'SA_SETUPDISPLAY', MENU_SETTINGS);
+		$this->add_lapp_function(0, _("&Forms Setup"),
+			"admin/forms_setup.php?", 'SA_FORMSETUP', MENU_SETTINGS);
+		$this->add_rapp_function(0, _("&Taxes"),
+			"taxes/tax_types.php?", 'SA_TAXRATES', MENU_MAINTENANCE);
+		$this->add_rapp_function(0, _("Tax &Groups"),
+			"taxes/tax_groups.php?", 'SA_TAXGROUPS', MENU_MAINTENANCE);
+		$this->add_rapp_function(0, _("Item Ta&x Types"),
+			"taxes/item_tax_types.php?", 'SA_ITEMTAXTYPE', MENU_MAINTENANCE);
+		$this->add_rapp_function(0, _("System and &General GL Setup"),
+			"admin/gl_setup.php?", 'SA_GLSETUP', MENU_SETTINGS);
+		$this->add_rapp_function(0, _("&Fiscal Years"),
+			"admin/fiscalyears.php?", 'SA_FISCALYEARS', MENU_MAINTENANCE);
+		$this->add_rapp_function(0, _("&Print Profiles"),
+			"admin/print_profiles.php?", 'SA_PRINTPROFILE', MENU_MAINTENANCE);
+
+		$this->add_module(_("Miscellaneous"));
+		$this->add_lapp_function(1, _("Pa&yment Terms"),
+			"admin/payment_terms.php?", 'SA_PAYTERMS', MENU_MAINTENANCE);
+		$this->add_lapp_function(1, _("Shi&pping Company"),
+			"admin/shipping_companies.php?", 'SA_SHIPPING', MENU_MAINTENANCE);
+		
+		//YIS::Added::27032017::Workflow management
+		$this->add_lapp_function(1, _("&Workflow Management"),
+		        "admin/workflow_prefs.php?", 'SA_SHIPPING', MENU_MAINTENANCE);
+		
+		//YIS::Added::27032017::Workflow Authorization - Who can do what
+		$this->add_lapp_function(1, _("&Workflow Authorization"),
+		        "admin/workflow_authorize.php?", 'SA_SHIPPING', MENU_MAINTENANCE);
+		
+		
+		$this->add_rapp_function(1, _("&Points of Sale"),
+			"sales/manage/sales_points.php?", 'SA_POSSETUP', MENU_MAINTENANCE);
+//		$this->add_rapp_function(1, _("&Printers"),
+//			"admin/printers.php?", 'SA_PRINTERS', MENU_MAINTENANCE);
+		$this->add_rapp_function(1, _("Contact &Categories"),
+			"admin/crm_categories.php?", 'SA_CRMCATEGORY', MENU_MAINTENANCE);
+		
+		//17042018::Ticket#663: Text Message Management interface
+		$this->add_rapp_function(1, _("S&MS Alert Management"),
+		        "admin/text_message_management.php?", 'SA_TEXT_MESSAGING', MENU_MAINTENANCE);
+		//19042018::Ticket#672: E-Mail management interface
+		$this->add_rapp_function(1, _("&E-Mail Alert Management"),
+		        "admin/email_management.php?", 'SA_EMAIL_MESSAGING', MENU_MAINTENANCE);
+		
+// 		$this->add_rapp_function(1, _("Adjust Inventory"),
+// 		        "scripts/script_adjust_inventory.php?NewAdjustment=true", 'SA_INVENTORYADJUSTMENT', MENU_MAINTENANCE);
+		
+		
+		
+
+		$this->add_module(_("Maintenance"));
+		$this->add_lapp_function(2, _("&Void a Transaction"),
+			"admin/void_transaction.php?", 'SA_VOIDTRANSACTION', MENU_MAINTENANCE);
+		$this->add_lapp_function(2, _("View or &Print Transactions"),
+			"admin/view_print_transaction.php?", 'SA_VIEWPRINTTRANSACTION', MENU_MAINTENANCE);
+		$this->add_lapp_function(2, _("&Attach Documents"),
+			"admin/attachments.php?filterType=20", 'SA_ATTACHDOCUMENT', MENU_MAINTENANCE);
+		$this->add_lapp_function(2, _("System &Diagnostics"),
+			"admin/system_diagnostics.php?", 'SA_SOFTWAREUPGRADE', MENU_SYSTEM);
+
+// 		$this->add_rapp_function(2, _("&Export to Tally XML"),
+// 		        "admin/tallyxml.php?", 'SA_BACKUP', MENU_SYSTEM);
+		
+		$this->add_rapp_function(2, _("&Backup and Restore"),
+			"admin/backups.php?", 'SA_BACKUP', MENU_SYSTEM);
+// 		$this->add_rapp_function(2, _("Create/Update &Companies"),
+// 			"admin/create_coy.php?", 'SA_CREATECOMPANY', MENU_UPDATE);
+//		$this->add_rapp_function(2, _("Install/Update &Languages"),
+//			"admin/inst_lang.php?", 'SA_CREATELANGUAGE', MENU_UPDATE);
+		$this->add_rapp_function(2, _("Install/Activate &Extensions"),
+			"admin/inst_module.php?", 'SA_CREATEMODULES', MENU_UPDATE);
+// 		$this->add_rapp_function(2, _("Install/Activate &Themes"),
+// 			"admin/inst_theme.php?", 'SA_CREATEMODULES', MENU_UPDATE);
+//		$this->add_rapp_function(2, _("Install/Activate &Chart of Accounts"),
+//			"admin/inst_chart.php?", 'SA_CREATEMODULES', MENU_UPDATE);
+//		$this->add_rapp_function(2, _("Software &Upgrade"),
+//			"admin/inst_upgrade.php?", 'SA_SOFTWAREUPGRADE', MENU_UPDATE);
+
+		$this->add_extensions();
+	}
+}
+
+
+?>

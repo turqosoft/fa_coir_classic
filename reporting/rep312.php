@@ -1,0 +1,176 @@
+<?php
+/*
+ * 12082019::Feature#2::Material Tracking
+ */
+
+$page_security = $_POST['PARAM_0'] == $_POST['PARAM_1'] ?
+'SA_SUPPTRANSVIEW' : 'SA_SUPPBULKREP';
+
+$path_to_root="..";
+
+include_once($path_to_root . "/includes/session.inc");
+include_once($path_to_root . "/includes/date_functions.inc");
+include_once($path_to_root . "/includes/data_checks.inc");
+include_once($path_to_root . "/includes/db/crm_contacts_db.inc");
+include_once($path_to_root . "/taxes/tax_calc.inc");
+include_once($path_to_root . "/hrm/employee_db.inc");
+include_once($path_to_root . "/purchasing/includes/db/po_db.inc");
+include_once($path_to_root . "/manufacturing/includes/db/so_db.inc");
+
+include_once($path_to_root . "/purchasing/includes/db/suppliers_db.inc");
+include_once($path_to_root . "/includes/db/inventory_db.inc");
+include_once($path_to_root . "/inventory/includes/db/items_db.inc");
+
+include_once($path_to_root . "/admin/db/workflow_db.inc");
+
+
+//----------------------------------------------------------------------------------------------------
+
+print_so_release_material();
+
+//----------------------------------------------------------------------------------------------------
+function get_transfer_header($trans_no)
+{
+    $sql = "SELECT im.*, loc_from as loc_code
+    FROM
+    ".TB_PREF."issued_materials im
+   
+    WHERE 1=1 AND im.type= ". ST_ISSUEMATERIAL . " AND im.trans_no=". $trans_no . " LIMIT 1";
+    
+    $result = db_query($sql, "could not get delivery header");
+    return db_fetch($result);
+}
+
+function get_transfer_details($trans_no)
+{
+    $sql = "SELECT im.*
+    FROM
+    ".TB_PREF."issued_materials im
+    WHERE 1=1 AND im.qty > 0 AND im.type= ". ST_ISSUEMATERIAL . " AND im.trans_no=". $trans_no;
+    
+    return db_query($sql, "could not get delivery header");
+}
+
+function print_so_release_material()
+{
+    global $path_to_root, $show_po_item_codes;
+    
+    include_once($path_to_root . "/reporting/includes/pdf_report.inc");
+    
+    $from = $_POST['PARAM_0'];
+    $to = $_POST['PARAM_1'];
+    $currency = $_POST['PARAM_2'];
+    $comments = $_POST['PARAM_3'];
+    $orientation = $_POST['PARAM_5'];
+    
+    if (!$from || !$to) return;
+    
+    $orientation = ($orientation ? 'L' : 'P');
+    $dec = user_price_dec();
+    
+    $cols = array(2, 260, 350, 400, 460);
+    //          (_("Item"), _("Units"), _("Qty"), _("Rate"), _("Total"));
+    $aligns = array('left','left', 'right', 'right', 'right');
+    
+    
+    $params = array('comments' => $comments);
+    
+    $cur = get_company_Pref('curr_default');
+    
+    
+    if ($email == 0)
+    {
+        $rep = new FrontReport(_('Out Pass'), "InvMovement", user_pagesize(), 9, $orientation);
+    }
+    for ($i = $from; $i <= $to; $i++)
+    {
+        $myrow = get_transfer_header($i);
+        
+        $rep->SetHeaderType('Header3_OutPass');
+        $rep->currency = $cur;
+        $rep->Font();
+        $rep->Info($params, $cols, $headers, $aligns);
+        
+        
+        $contacts = null;
+        $rep->SetCommonData($myrow, null, null, null, ST_ISSUEMATERIAL, $contacts);
+        $rep->NewPage();
+        $rep->row = 800;
+        //$rep->TextCol(4, 5,	$myrow['reference'], -2);
+  
+        $supplier =  get_supplier_name( $myrow ['supplier_id'] );
+        
+        $rep->row = 785;
+        $rep->TextCol(1, 2,	$supplier, -2);
+        
+        $rep->row = 670;
+        $category_name = '';
+        $slno = 0;
+        $transfer_items = get_transfer_details($i);
+        while ($myrow_items = db_fetch($transfer_items))
+        {
+            $slno++;
+            
+            $item = get_item($myrow_items['stock_id']);
+            
+            $currentrow = $rep->row;
+            $rep->TextColLines(0, 1, $slno . ". (" . $myrow_items['stock_id']. ")
+             " . strtoupper(htmlspecialchars_decode($item['description'])), -2);
+            $next_line = $rep->row;
+            $rep->row = $currentrow;
+            //$rep->TextCol(1, 2,	$uom, -2);
+            $DisplayQty = number_format2(abs($myrow_items['qty']),2);
+            //$rep->TextCol(2, 3,	$DisplayQty, -2);
+            
+            $rep->TextCol(2, 3,	$DisplayQty . " " . $item['units'], -2);
+            
+            if($myrow_items['returnable']==1)
+                $value = 'Yes';
+            else
+                $value = 'No';
+            $rep->TextCol(3, 4,	 $value, -2);
+            $rep->row = $next_line;
+            $rep->newline(1.5);
+        }
+        
+        $rep->row = 375;
+        $rep->TextCol(1, 2,	$supplier, -2);
+        
+        $slno = 0;
+        $rep->row = 260;
+        
+        $transfer_items = get_transfer_details($i);
+        while ($myrow_items = db_fetch($transfer_items))
+        {
+            $slno++;
+            $item = get_item($myrow_items['stock_id']);
+            $currentrow = $rep->row;
+            $rep->TextColLines(0, 1, $slno . ". (" . $myrow_items['stock_id']. ") " . strtoupper(htmlspecialchars_decode($item['description'])), -2);
+            $next_line = $rep->row;
+            $rep->row = $currentrow;
+            //$rep->TextCol(1, 2,	$uom, -2);
+            $DisplayQty = number_format2(abs($myrow_items['qty']),2);
+            //$rep->TextCol(2, 3,	$DisplayQty, -2);
+            
+            $rep->TextCol(2, 3,	$DisplayQty . " " . $item['units'], -2);
+            if($myrow_items['returnable']==1)
+                $value = 'Yes';
+             else
+                 $value = 'No';
+            $rep->TextCol(3, 4,	 $value, -2);
+            $rep->row = $next_line;
+            $rep->newline(1.5);
+        }
+        
+        if ($email == 1)
+        {
+            $myrow['DebtorName'] = $myrow['supp_name'];
+            
+            if ($myrow['reference'] == "")
+                $myrow['reference'] = $myrow['order_no'];
+                $rep->End($email);
+        }
+    }
+    if ($email == 0)
+        $rep->End();
+}

@@ -1,0 +1,16 @@
+{
+	"require" : {
+		"phpmailer/phpmailer" : "~5.2",
+		"monolog/monolog" : "^1.25",
+		"slim/slim" : "^3.0",
+		"slim/php-view" : "^2.2"
+	},
+	"autoload" : {
+		"psr-4" : {
+			"YISAPI\\" : "modules/rest/classes",
+			"sales\\includes\\" : "sales/includes",
+			"purchasing\\includes\\" : "purchasing/includes",
+			"admin\\db\\" : "admin/db"
+		}
+	}
+}

@@ -1,0 +1,301 @@
+<?php
+/**********************************************************************
+ 16122017::Ticket#493: Additional Service Order PDF report without prices
+ 22012019::Ticket#1003: Overlapping text in Service Order PDF report
+ 07042019::Ticket#4:Overlapping lines in Service Order Summary report
+ ***********************************************************************/
+$page_security = $_POST['PARAM_0'] == $_POST['PARAM_1'] ?
+	'SA_SUPPTRANSVIEW' : 'SA_SUPPBULKREP';
+$path_to_root="..";
+
+include_once($path_to_root . "/includes/session.inc");
+include_once($path_to_root . "/includes/date_functions.inc");
+include_once($path_to_root . "/includes/data_checks.inc");
+include_once($path_to_root . "/includes/db/crm_contacts_db.inc");
+include_once($path_to_root . "/taxes/tax_calc.inc");
+
+include_once($path_to_root . "/hrm/employee_db.inc");
+include_once($path_to_root . "/admin/db/workflow_db.inc");
+
+include_once($path_to_root . "/inventory/includes/db/datasheet_items_db.inc");
+include_once($path_to_root . "/inventory/includes/db/items_db.inc");
+
+include_once($path_to_root . "/manufacturing/includes/so_class.inc");
+include_once($path_to_root . "/manufacturing/includes/db/so_db.inc");
+include_once($path_to_root . "/manufacturing/includes/db/service_order_issues_db.inc");
+
+
+//----------------------------------------------------------------------------------------------------
+
+print_so();
+
+//----------------------------------------------------------------------------------------------------
+function get_so($order_no)
+{
+   	$sql = "SELECT ".TB_PREF."service_orders.*, ".TB_PREF."suppliers.supp_name,  "
+   		.TB_PREF."suppliers.supp_account_no,".TB_PREF."suppliers.tax_included,".TB_PREF."suppliers.gst_no AS tax_id,
+   		".TB_PREF."suppliers.curr_code, ".TB_PREF."suppliers.payment_terms, ".TB_PREF."locations.location_name,
+   		".TB_PREF."suppliers.address, ".TB_PREF."suppliers.contact, ".TB_PREF."suppliers.tax_group_id
+		FROM ".TB_PREF."service_orders, ".TB_PREF."suppliers, ".TB_PREF."locations
+		WHERE ".TB_PREF."service_orders.supplier_id = ".TB_PREF."suppliers.supplier_id
+		AND ".TB_PREF."locations.loc_code = into_stock_location
+		AND ".TB_PREF."service_orders.order_no = ".db_escape($order_no);
+   	
+   //error_log(sprintf(_("YIS::rep410.php::get_so()::SQL#***:: %s "), $sql));
+   	$result = db_query($sql, "The order cannot be retrieved");
+    return db_fetch($result);
+}
+
+//Comment::YIS::Modified::4122014::Added packages
+//06042017::Ticket#238-Added item_size, item_base, item_color
+function get_so_details($order_no)
+{
+	$sql = "SELECT ".TB_PREF."service_order_details.*, units, packages, item_size, item_color, item_base, ".TB_PREF."stock_category.description AS category_description
+		FROM ".TB_PREF."stock_category, ".TB_PREF."service_order_details
+		LEFT JOIN ".TB_PREF."stock_master
+		ON ".TB_PREF."service_order_details.item_code=".TB_PREF."stock_master.stock_id
+		WHERE order_no =".db_escape($order_no). " and ".TB_PREF."stock_category.category_id=".TB_PREF."stock_master.category_id";
+	$sql .= " ORDER BY so_detail_item";
+	//error_log(sprintf(_("YIS::rep410.php::get_so_details()::SQL#***:: %s "), $sql));
+	return db_query($sql, "Retreive order Line Items");
+}
+
+function print_so()
+{
+	global $path_to_root, $show_po_item_codes;
+
+	include_once($path_to_root . "/reporting/includes/pdf_report.inc");
+
+	$from = $_POST['PARAM_0'];
+	$to = $_POST['PARAM_1'];
+	$email = $_POST['PARAM_2'];
+	$comments = $_POST['PARAM_3'];
+	$orientation = $_POST['PARAM_4'];
+	
+	if (!$from || !$to) return;
+
+	$orientation = ($orientation ? 'L' : 'P');
+	$dec = user_price_dec();
+
+	//$this->headers = array(_("Code"), _("Item Description"), _("No. & Package"), _("Quantity"), _("Rate"),  _("Amount(". $this->currency . ")"));
+	//$cols = array(4, 60, 225, 300, 350, 400, 480, 515); //Original
+	$cols = array(4, 60, 280, 355, 418, 488);
+
+	// $headers in doctext.inc
+	//$aligns = array('left',	'left',	'right', 'right', 'left', 'right', 'right');//Original
+	$aligns = array('left',	'left',	'left', 'right', 'right', 'right');
+
+	$params = array('comments' => $comments);
+
+	$cur = get_company_Pref('curr_default');
+	//HSN Size
+	$hsnsize = get_company_pref('hsn_size');
+	//Show HSN on sales reports
+	$show_hsn = get_company_pref('show_purchase_hsn');
+	$hsn = '';
+	
+
+	if ($email == 0)
+		$rep = new FrontReport(_('PURCHASE ORDER'), "PurchaseOrderBulk", user_pagesize(), 9, $orientation);
+    if ($orientation == 'L')
+    	recalculate_cols($cols);
+	for ($i = $from; $i <= $to; $i++)
+	{
+		$myrow = get_so($i);
+		$baccount = get_default_bank_account($myrow['curr_code']);
+		$params['bankaccount'] = $baccount['id'];
+
+		if ($email == 1)
+		{
+			$rep = new FrontReport("", "", user_pagesize(), 9, $orientation);
+			$rep->title = _('PURCHASE ORDER');
+			$rep->filename = "ServiceOrder" . $i . ".pdf";
+		}
+		
+		$rep->SetHeaderType('Uccoir_Header2');
+		
+		$rep->currency = $cur;
+		$rep->Font();
+		$rep->Info($params, $cols, null, $aligns);
+		$contacts = get_supplier_contacts($myrow['supplier_id'], 'order');
+		$rep->SetCommonData($myrow, null, $myrow, $baccount, ST_SERVICEORDER, $contacts);
+		$rep->NewPage();
+		$result = get_so_details($i);
+		$SubTotal = 0;
+		$items = $prices = array();
+
+		$current_category = "";//Comment::YIS::Added::20112013::Add Category description to Quote PDF reports
+		
+		$currentrow = 0;
+		$nextrow = 0;
+		$start = true;
+		
+		while ($myrow2=db_fetch($result))
+		{
+		    $quantity_ordered = 0;
+		    $hsn = '';
+		    $item_info = get_item_short_info($myrow2['item_code']);
+		    if ($show_hsn > 0 && $hsnsize > 0 && $item_info[hscode] != null) {
+		        $hsn = "(HSN:";
+		        $hsn .= substr($item_info[hscode], 0, $hsnsize);
+		        $hsn .= ")";
+		    }
+		    
+			//$Net = round2(($myrow2["unit_service_price"] * $myrow2["quantity_ordered"]), user_price_dec());
+			$Net= round2(get_item_line_price_total($myrow2['item_code'], $myrow2["quantity_ordered"], $myrow2["unit_service_price"]), user_price_dec());
+			$quantity_ordered = $myrow2["quantity_ordered"];
+			
+			$prices[] = $Net;
+			$items[] = $myrow2['item_code'];
+				if ($current_category != $myrow2['category_description']) {
+				    $rep->fontSize += 3;
+					$rep->Font('bold');
+					$rep->TextColLines(0, 5, htmlspecialchars_decode($myrow2['category_description']) . $hsn, -2);
+					$current_category = $myrow2['category_description'];
+					$rep->fontSize -= 3;
+					$rep->Font();
+				}
+				
+			$SubTotal += $Net;
+			$dec2 = 0;
+			$DisplayPrice = price_decimal_format($myrow2["unit_service_price"],$dec2);
+			$DisplayQty = number_format2($myrow2["quantity_ordered"],get_qty_dec($myrow2['item_code']));
+			//$DisplayNet = formatInIndianStyle($Net);
+			$DisplayNet= number_format2($Net,get_qty_dec($myrow2['item_code']));
+			$DisplayWeightQty = number_format2($myrow2["unit_weight_ordered"],get_qty_dec($myrow2['item_code']));
+			
+			//$rep->TextCol(0, 1,	$myrow2['item_code'], -2);
+			$currentrow = $rep->row;
+				
+			$description = '';
+			$description = $myrow2['description'];
+				
+			//$rep->TextColLines(0, 4, strtoupper(htmlspecialchars_decode($description)), -2);
+			$rep->TextColLines(0, 2, strtoupper(htmlspecialchars_decode($description)), -2);
+			$nextrow = $rep->row;
+			
+			$rep->row = $currentrow;
+			
+// 			$pkgs = $myrow2['packages'];
+// 			if ($myrow2['pkg_quantity_ordered'] > 1)
+// 			    $pkgs .= "s";
+// 			$rep->TextCol(2, 3,	$myrow2['pkg_quantity_ordered'] . " " . strtoupper($pkgs), -2);
+			
+//             if ($DisplayWeightQty > 0)
+//                 $rep->TextCol(2, 3,	$DisplayWeightQty. "Kg", -2);
+            if ($DisplayQty > 0)
+                $rep->TextCol(3, 4,	$DisplayQty. $item_info['units'], -2);
+            if ($DisplayQty > 0)
+                $rep->TextCol(4, 5,	$DisplayPrice . "/" . get_item_service_rate_uom($myrow2['item_code']). " ", -2);
+                    
+			//Print Item size
+			
+			$rep->row = $nextrow;
+			//$rep->NewLine();
+			$rep->TextColLines(0, 3, "Size: " . $myrow2['item_size'] . "(" . $item_info['m_size'] . " " . $item_info['m_units'] . ")", -2);
+			
+			$current_line_comments = $myrow2['comments'];
+			if ($current_line_comments != "")
+			{
+			    $print_comment = false;
+			    $commentList = preg_split("/\\r\\n|\\r|\\n/", $current_line_comments);
+			    foreach($commentList as $commentLine) 
+			    {
+			        $commentLine = trim(htmlspecialchars_decode($commentLine));
+			        $comment = explode(":", $commentLine);
+			        if (strtoupper($comment[0]) == "WARP")
+			        {
+			            if (strlen(trim($comment[1])) > 0)
+			            {
+			                $print_comment = true;
+			            }
+			            $comment_key = "Warp:";
+			        } else if (strtoupper($comment[0]) == "WEFT"){
+			            $comment_key = "Weft:";
+			        }  else if (strtoupper($comment[0]) == "WEIGHT"){
+			            $comment_key = "Weight:";
+			        } else {
+			            $comment_key = $comment[0];
+			        }
+			        
+			        if ($print_comment == true)
+			        {
+			            $rep->NewLine(1.5);
+			            if (strtoupper($comment[0]) == "WARP")
+			            {
+			                 $name_image = company_path() . "/images/" . "warp.jpg";
+			                 $rep->addPngFromFile($name_image, $ccol+45, $rep->row-5, 25, 15);
+			                 $rep->TextCol(1, 3,	htmlspecialchars_decode($comment[1]), -2);
+			            }
+			            else if (strtoupper($comment[0]) == "WEFT")
+			            {
+			                $name_image = company_path() . "/images/" . "weft.jpg";
+			                $rep->addPngFromFile($name_image, $ccol+45, $rep->row-5, 25, 15);
+			                $rep->TextCol(1, 2,	htmlspecialchars_decode($comment[1]), -2);
+			            }
+			            else if (strtoupper($comment[0]) == "WEIGHT")
+			            {
+			                $name_image = company_path() . "/images/" . "weight.jpg";
+			                $rep->addPngFromFile($name_image, $ccol+45, $rep->row-5, 25, 15);
+			                $rep->TextCol(1, 3,	htmlspecialchars_decode($comment[1]), -2);
+			            } else {
+			                $rep->TextCol(0, 3,	" " . htmlspecialchars_decode($comment_key) . " " . htmlspecialchars_decode($comment[1]), -2);
+			            }
+			        }
+			    }
+			}
+			$rep->NewLine();
+		}
+		
+		if ($myrow['comments'] != "")
+		{
+		    $rep->NewLine();
+		    $rep->TextColLines(1, 5, $myrow['comments'], -2);
+		}
+		
+		
+		$rep->NewLine();
+		if ($rep->row < $rep->bottomMargin + (22 * $rep->lineHeight))
+		    $rep->NewPage();
+		    
+		$rep->fontSize += 3;
+		$rep->Font('bold');
+		$rep->TextCol(0, 5,	"Material Issue", -2);
+		$rep->fontSize -= 3;
+		$rep->Font();
+		$rep->NewLine();
+		
+		$so_issues = get_service_order_issue_summary($i);
+		$count = 0;
+		while ($so_issues_items = db_fetch($so_issues))
+		{
+		    if ($rep->row < $rep->bottomMargin + (22 * $rep->lineHeight))
+		        $rep->NewPage();
+		        
+		    $count++;
+		    $item = get_item($so_issues_items['stock_id']);
+		    if ($item['units'] != "Kg")
+		        $rep->TextCol(2, 3,	round($so_issues_items['total_wht_issued']). "Kg ", -2);
+		    $rep->TextCol(3, 4,	round($so_issues_items['total_qty_issued']). " " . $item['units'] . "  ", -2);
+		    $rep->TextColLines(0, 2, $count . ". " . strtoupper(htmlspecialchars_decode($item['description'])), -2);
+		}
+		
+		//$rep->row = $rep->bottomMargin + (20 * $rep->lineHeight);
+		$doctype = ST_SERVICEORDER;
+		
+		
+		$rep->Font();
+		if ($email == 1)
+		{
+			$myrow['DebtorName'] = $myrow['supp_name'];
+
+			if ($myrow['reference'] == "")
+				$myrow['reference'] = $myrow['order_no'];
+			$rep->End($email);
+		}
+	}
+	if ($email == 0)
+		$rep->End();
+}
+
+?>

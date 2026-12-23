@@ -1,0 +1,877 @@
+1. Changelog
+------------
+This is a changelog for Yukti Resource Planner All releases
+28012022
+Unable to process stuffing due to quantity read error when , is present.
+
+
+26112021
+Added Docker compose files.
+
+30092021
+Change start date in morning email to April 2020
+
+31052020
+Feature #266 - Show printer button for out pass only after approval for Service order delivery
+
+19052020
+Bug #263-Payslip payment not working for all selected paysllips
+ 
+17042020
+Feature #240 - PHASE 3 - [B11]Changes in PaySlip.(Week date and hours worked)
+ 
+14052020
+Bug #261 - Issues with Payroll Advance Payment deduction during salary cycle
+Feature #260 - Phase 3 - . [B12]Supplier Stock report - NEW
+
+12052020
+Bug # 257 - [11]SQL error during search outstanding service order.
+Feature #259 - [13]Item select drop down: Sort by name, Show item code in select box[2]
+Feature #258 - Phase 3 - a. [9]Single page print for location transfer outpass and inpass.
+
+26042020
+Feature #239 - PHASE 3 - [B13]Status of Shipped orders in Sale Order Inquiry.
+Feature #240 - PHASE 3 - [B11]Changes in PaySlip.(Week date and hours worked)
+Feature #242 - Phase 3 - [B15] Return status should be marked separately in Jute Rugs
+Feature #244 - Phase 3 - Service Order Enhancements receipt enhancements
+
+21042020
+Bug #245 - Payroll Issues related to Year not being used
+
+01042020
+Bug #236-Bug in Advance payment processing in payroll
+Bug #237- Payroll is using only Week number for filtering, should use Year number as well
+Bug #238- Wrong journal entries being posted while paying out advance payment(loan) to employees.
+
+23032020
+Bug #222-SMS alert not being sent on manipulating a Service Order
+
+01022020
+Bug #185-Service order issue not showing up in settlement report due to removal of an item from service order after issuing items to supplier.
+
+23012020
+Bug #181 - Inpass formatting issue if . number of rows does not fit on a single half sheet.
+
+10012020
+Bug #171 - Warp & Weft showing wrong values if Service order created for datasheet items
+
+01012020
+Bug #161-Unable to deliver from sales order if not all items are having sufficient stock
+
+18122019
+Bug #155 - Unable to make payment from accounts petty cash
+
+05122019
+Bug #146 - Modify stuffing order not updating reference number
+
+02122019
+Bug #143 - Unable to cancel/delete a stuffing order
+
+18112019
+Bug #128 - Material return saving each line item as different transaction with same reference but with different trans no.
+
+16112019
+Bug #128 - Stuffing order showing approved by name, even before approving
+Bug #128-SKU width not sufficient in stuffing order printout 
+Bug #128-Hide amount and rate columns if value is zero.
+Bug #128-Show comment column in order printout.
+
+
+10112019
+Feature#101-Packing & Stuffing
+Feature#57-Generate outpass on returning items received against purchase order. - Rejection Return
+Feature#111-Supplier GRN Report
+Feature#120-Show GST according to availability in SO Settlement report
+
+25092019
+Feature#100::Inventory Transfer
+Feature#99::Material Tracking
+Feature#107:New service order detailed report similar to service order view with images.
+Feature#98::Wrap Supplier name in Purchase Order
+Feature#111::Supplier GRN Report
+
+05092019
+Feature#8::Use Warp & Weft from master in Service Order
+Feature#2::Material Tracking
+
+01052019
+Bug #44-Wrong data in Salary Payment Register report
+Feature #45-Add Hours column in Timesheet inquiry
+Remove DOB and DOJ from payslip.
+
+30042019
+Bug #43:Payments to Employees - Gross column not showing correct value when holiday wages are present
+
+10042019
+12-Stock transactions not showing opening stock value
+5-Wages to Bank Report
+
+26032019
+1040: Ability to enter hours worked in Timesheet
+
+22032019
+1034:Add any payments to employees if they needs to be considered for GROSS amount
+
+20032019
+Code synchronised between main branch and HRM branch.
+137::HCM&Payroll Enhancements
+948: Payroll Implementation - SLABS
+1033: Use mysqli instead of mysql connection handling
+948: Payroll Implementation - Integration with old code
+
+03032019
+1023: Unable to return service order items if quantity greater than 999
+
+17012019
+1001: Unable to generate settlement report if search performed by entering Service Order Reference
+
+12012019
+998: Unable to process prchase return for quantities greater and 999
+997: Inventory Item Movements Inquiry not showing opening stock
+
+11012019
+995: Do not show closed service orders in the Release Service Order Material List
+
+04012019
+992: Service ordered item count not showing correctly for raw materials in Sales order
+
+02012019
+988:Voiding a service order receipt not voiding the receipt and not checking for advance paid on receipt
+
+07122018
+981: Show order reference number in Customer Transaction Inquiry
+982: Show reference column in approval inbox
+
+28112018
+974: Purchase order return throwing SQL error
+
+23112018
+973: Purchase order inquiry behaving inconsistently
+
+12112018
+963: Show (PO/SO) status of a sales order in Sales Order Inquiry
+
+11112018
+801: Updating PO required by date not updating required by associated with line items
+961: include a column for displaying approvers name in Purchase Order/ Service order enquiry list.
+
+ 03112018
+ 959: Ask for confirmation before cancelling a service order
+
+15102018
+867: New report - Outstanding payment report for service orders v2 (SO Settlement Report)
+
+31102018
+853: Supplier allocation not allocating to the invoice selected for allocation
+
+13102018
+869: Handle supplier stock v2 [DD:Section#4.39]
+865: New Report - Material Requirement Report(MRP) - v2(New section at bottom of View Service Order)
+
+24092018
+870: Modify service order settlement report: Show material delivery returns in a separate group
+866: Ability to close a service order v2
+
+01092018
+Ticket#835: Purchase order detailed report with images and price details
+
+21082018
+Ticket#832: Wrong order quntity shown in Purchase order against sales order
+
+01082018
+Ticket#816: Commercial invoice format modifications
+Ticket#817: Sales invoice in Excel format per the format provided.
+Ticket#818: Packing list based on Final invoice per the supplier sample.
+
+31072018
+Ticket#814: Inventory item status not considering package count for inventory reporting
+
+23072018
+Ticket#791: Fix issues with Stuffing against sales order and delivery against stuffing
+
+16072018
+Ticket#798: Ordered quantity showing wrong value for items with item code non-numeric
+
+13072018
+Ticket#797: Show purchase order number in View supplier invoice
+
+11072018
+Ticket#711: Show invoice number in service order inquiry, if already invoiced
+
+23062018
+Ticket#782: Service order receipts report not showing up comments Description
+
+22062018
+Ticket#781: Voiding Delivery not resetting the delivered package quantity in sales order	
+
+18062018
+Ticket#336: Ability to generate custom document reference number for transactions
+
+15062018
+Ticket#773: Outward stock move not considering package quantity
+
+14062018
+Ticket#771: On modifying sales order customer, reference number getting changed
+
+12062018
+Ticket#737: Packing management
+
+04062018
+1. Ticket#750: Category wise stock report
+
+25052018
+1. Ticket#738: Purchase payments showing wrong total in Project inquiry detail
+
+21052018
+1. Ticket#739: Unable to create supplier invoice due to long list of deliveries
+
+17052018
+1. Ticket#715: Passing charges not saved correctly in PO
+2. Ticket#716: Show sales order in morning report against service order and purchase order
+
+10052018
+Ticket#681: Service order settlement report not showing issued materials on cancelling a line item on order
+
+03052018
+1. Ticket#688: SO Delivery Inquiry and Report to classify Delivery and Returns
+
+27042018
+1. Ticket#679: Not able to modify service order receipt weight if it is 0
+2. Ticket#678: Voiding Service Order Receipt not actually voiding the transaction
+
+18042018
+1. Ticket#608: Return excess/damaged raw materials delivered to suppliers
+2. Ticket#672: E-Mail management interface
+
+15042018
+1. Ticket#663: Text Message Management interface
+
+13042018
+Ticket#664: Deliver items against service order issue not considering wastage for delivery listing
+Ticket#666: Service order settlement report showing wrong total in material delivery
+
+07042018
+1.Ticket#657: Show item image in Inventory Item Status screen
+
+27032018
+1.Ticket#636: Deleting sales/purchase order not written to Audit Trail
+
+17032018
+Ticket#614: Do not consider service items in 80% calculation for service order advance
+Ticket#615: Do not consider service items for order progress calculation in Service Order Inquiry
+
+08032018
+Ticket#624: Ability to receive any weight in service order receipt
+
+06032018
+Ticket#621: Unable to deliver items against issue for service order
+
+17022017
+1. Base code created from branch erp-coir-v2
+2. Base SQL script setup
+
+22022017
+1. Ticket#183-Setup Basic HRM
+2. Ticket#184-Remove Dimension dropdown from unwanted screens
+
+02032017
+1. Service order implementation
+2. Images in Service Order Inquiry & Service Order Detailed report
+3. Removed Dimension selection from not required screens
+4. Fixed basic HRM screens
+5. Removed landed, rejected and added line comments in purchase transaction documents.
+
+03032017
+1. Quantity & Package Quantity should be entered separately by the user in sales transactions.
+2. Line comments in purchase and removed package concept.
+
+07032017
+1. Use quantity & package quantity together to calculate total quantity
+2. Removed package quantity usage from purchase and service
+3. Partially modified sales order and purchase order report.
+4. Removed dimension_id from places not required.
+5. Associate project with purchase, sales, manufacturing
+
+10032017
+1. Autocalculate raw material required in service order issue
+2. Wastage in service order
+3. Service Order enhancements.
+
+11032017
+1. New PDF report. Sales order summary in Landscape with images.
+
+13032017
+1. Modifications to Sales Order report to match UCF format.
+2. GL setup for default bank account to appear on Sales Order
+3. Additional fields for bank account.
+
+15032017
+1. Ability to return landed items from PO.
+
+19032017
+1. Work order detail report with images.
+2. Create batch work order from sales order.
+3. Sales order detailed report with images(1 page per item)
+
+21032017
+1. Further customization of sales order report.
+2. Ticket#192-Service order entry - unique required date for the entire service order.
+3. Detailed service order PDF customization.
+
+22032017
+1.Ticket#193-Print packing slip from sales order.
+2.Format Company details in Sales order.
+3.Ticket#194-Save Package dimension for line items in Sales Order.
+
+23032017
+1. Ticket#205: Handle Sales Order format in PO#DS0013301, handle sales order with 0 package quantity.
+2. Ticket#196:Project Inquiry enhancements
+
+24032017
+1.Ticket#211-Unable to do Delivery against Sales Order if Package quantity = 0	
+2.Ticket#209-Unable to create batch work order from sales order	
+
+25032017
+1. Sales order detail report - Added Base and customer SKU#
+2. Ticket#208 - Marks column enhancements in sales order entry
+3. Ticket#213 - Additional field "Base" in stock Master
+4. Ticket#217 - Show item image in view sales order
+
+5. Ticket#210 - Filter by project in Work order inquiry & search work orders
+6. Ticket#220 - Modify Work Order PDF to additional fields on items
+7. Ticket#219 - Show UOM for quantity in Work Order Entry and Search Work Orders
+
+26032017
+1. Ticket#207 - Ability to select package in sales transactions
+
+27032017
+1. Ticket#222 - Workflow Authorization - Validation, Transaction Approval & Inbox Implementation
+
+28032017
+1. Ticket#226 - Sales order detailed Report and Summary Report - Changes
+2. Service Order Issue - Show issued items, Stay on same page after issuing.
+
+30032017
+1. Ticket#230 - Show images in view PO
+2. Ticket#231 - Ability to return from PO inquiry
+
+31032017
+1. Ticket#196 - Project inquiry enhancements
+
+03042017
+1. Ticket#236 - Emailer - Trigger email on document creation/update 
+
+06042017
+1. Ticket#238 - Service Order report changes
+2. Ticket#239 - Item drop down changes - Show size
+3. Ticket#240 - Purchase Order Detailed Report - Prepared By and Approved by appearing only on the last page
+4. Ticket#242 - Print Sales Order in Excel(Use PHPExcel)
+
+08042017
+1. Ticket#244 - Club Customer and Supplier transaction notes into a single table. 
+2. Ticket#243 - Workflow authorization enhancements Phase 2
+
+10042017
+Ticket#248-Require rate in PO detailed report
+Ticket#250-Show size in Purchase Order detailed report
+Ticket#251-Ability to change Supplier while editing Purchase Order
+
+15042017
+Ticket#252-Purchase transaction screen enhancements-Additional charges	
+Ticket#255-Tie all transactions to Projects
+
+17042017
+Ticket#257-Pagenation not working in Approve Transactions screen
+Ticket#259-Remove html special characaters in Sales Order Excel
+
+18042017
+Ticket#255-Tie all transactions to Projects
+Ticket#258-Improve approval notification status for transactions
+Ticket#254-Project checklist (partial)
+Ticket#243-Workflow Authorization - Validation, Transaction Approval & Inbox Implementation - Phase 2 (Additional triggers)
+
+
+20042017
+Ticket#260-Show issued items in work order -> issue
+Ticket#261-Set default receive quantity to 0 in Service Order receive
+
+21042017
+Ticket#264-Purchase Order PDF - Show line comments underneath each item
+Ticket#263-Show person name in inbox approval screen
+Ticket#254-Project checklist (partial)
+
+25042017
+Ticket#254-Project checklist
+Ticket#196-View dimension details - Show sales order item status
+
+27042017
+Ticket#267-Show item image in stock check sheet
+
+28042017
+Ticket#266 – Packing list in Excel format
+
+03052017
+Ticket#269-New exclusive access setup for Inbox Tab 
+
+08052017
+Ticket#271-Ability to generate recurring Sales Orders
+
+12052017
+Ticket#272-Ability to search with Reference# and Supplier Reference Number
+
+16052017
+Ticket#273-Service Order Summary Report - Items getting overlapped when comments are long
+
+17052017
+Ticket#274-Ability to clone a service order
+
+19052017
+Ticket#276-Supplier Credit Note - Line total not coming up on clicking Add
+Ticket#277-Allocate supplier payment or credit notes - Bug in supplier allocation page
+Ticket#278-Direct Supplier Invoice - On editing a line item, passed quantity not getting retained
+
+20052017
+Ticket#279-Ability to clone a Purchase Order
+
+26052017
+Ticket#281-Associate Service order to Workflow approval
+Ticket#232-Filter by project and supplier in PO Inquiry & Outstanding PO search
+
+26052017
+Ticket#280-Export to Excel - Supplier transaction inquiry results
+
+27052017
+Ticket#282- Approval Inbox - Filter by Project
+
+28052017
+Ticket#282- Approval Inbox - Filter by Customer, Supplier
+
+29052017
+Ticket#285-Add "Required By Date" in Service Order Inquiry and Outstanding Service Order Search
+Ticket#286-Filter by project and supplier in in Service Order Inquiry and Outstanding Service Order Search	
+Ticket#287- Service Order Issue Items not showing up in view issue
+
+29052017
+Ticket#284-Create purchase invoice against service order receive
+Ticket#290-Void service order issues
+
+10062017
+Ticket#286-Filter by project and supplier in in Service Order Inquiry and Outstanding Service Order Search	
+Ticket#296-Dimension dropdown - Order by id on all screens
+
+12062017
+Ticket#298-Font Size in Proforma Order Detail report
+Ticket#299-Ability to do wilcard search with Project Name on all inquiry screens
+Ticket#300-Dashboard not working properly (Partial changes)
+
+13062017
+Ticket#302-Format Project inquiry page and provide link to edit order transactions
+
+18062017
+Ticket#301-Handle assortment packages in Sales Orders
+Ticket#303-Work order in inbox for approval
+Ticket#306-'auto' transactions not created properly for Direct sales invoice.
+
+19062017
+Ticket#307: Show total quantity in View Sales Order
+Ticket#309: Sales order template to Sales Order
+Ticket#308: Ability to select project in Sales quotation to Sales Order(duplicate of 309)
+Ticket#304: Show item image for Service invoice
+
+19062017
+Ticket#311: Remove Order Notes from Proforma Detail PDF Report
+
+20062017
+Ticket#310-Handle assortment packages in Sales Orders - Packing slip Excel
+
+21062017
+Ticket#312-Assorted order report Excel with item list
+
+23062017
+Ticket#315-Purchase order line item name changing to ;QUOT
+
+26062017
+Ticket#318: GRN - Set default quantity to 0 in delivery
+
+29062017
+Ticket#312: Assorted order report Excel with item list
+Ticket#313: Assorted order report PDF with item list
+Ticket#320: Sales order Excel report - Assorted excel showing assorted line items twice
+Ticket#323: Cloned PO and changed Item Name - PO report showing old item name
+
+01072017
+Ticket#324: Show approval status in Pruchase order inquiry
+Ticket#325: Purchase Order - Required by should be moved to header
+
+10072017
+Ticket#333: Set HSN size in configuration and Show HSN in all the sales & purchase reports	
+
+14072017
+Ticket#337: Show attached documents for transacations in inquiry screens.
+
+20072017
+Ticket#334: Customer credit note - Enhance data representation
+Ticket#336: Ability to generate custom document reference number for transactions
+Ticket#341: Show total quantity in view sales transactions by combining packag qty and qty
+Ticket#342: Fix data on Customer Credit Note PDF
+Ticket#343: Direct Sales invoice not taking packge into consideration while calculating total.
+Ticket#344: Show invoice# associated with credit note in Credit note PDF report
+Ticket#345: Customer credit note - Tax not adding up and displaying
+
+21072017
+Ticket#346: Custom reference numbering for all transactions
+
+27072017
+Ticket#360: Capture item weight in Purchase transactions
+
+03082017
+Ticket#364: Clone a PO - Unable to modify quantity and Ref. not changing to standard convention
+
+04082017
+Ticket#372: Clone a SO - Unable to modify quantity and Ref. not changing to standard convention
+Ticket#369: Sales Order Template - Custom reference number not getting generated
+
+05082017
+Ticket#378: Show required by on the top along with PO number
+
+09082017
+Ticket#383: GSTR 3B form in PDF
+
+12082017
+Ticket#353 - New outstanding sales order inquiry
+
+15082017
+Ticket#354 - Auto calculation of raw materials required to meet a sales order - Data Sheet for Items
+
+22082017
+Ticket#358 - Multi step GRN to trap errors entered by the receiver
+
+24082017
+Ticket#388: Cannot Update Invoice
+
+26082017
+Ticket#386: Ability to add additional charges in Service Order
+Ticket#387: Use Manufacturing UOM for item in Service Order
+Ticket#389: Ability to create Service Order from Sales Order
+Ticket#392: Service Order Item Issue using Product Catalog List
+
+31082017
+Ticket#351: New Service Order item issue report
+
+05092017
+Ticket#393: Multi Step GRN for Service Order
+
+07092017
+Ticket#397: Associate Work Order with Sales Order
+
+09092017
+Ticket#399: Composer feature
+Ticket#400: Add PHPMailer
+Ticket#401: Filter by Project in Service Invoices screen
+Ticket#402: Unable to modify quantity and price in New Service Invoice
+
+12092017
+Ticket#406: New Inquiry for Landings
+Ticket#403: New Service Invoice - Filter by Sales Order Reference & Show Sales Order Reference Column
+
+13092017
+Ticket#407: Add notes in Landing for Purchase Order and Service Order
+Ticket#408: Ability to generate email notification on entering notes for a sales order
+
+15092017
+Ticket#412: Service Order Landing - Do not allow landing conditions
+
+16092017
+Ticket#411: Purchase delivery return - add weight
+
+17092017
+Ticket#414: Return purchase order items not generating custom reference number
+
+18092017
+Ticket#398: Show tax rate against each row item for Sales and Purchase transactions.
+
+21092017
+Ticket#416: Service Order Issue Inquiry
+Ticket#417: Ability to validate and approve/reject a service order issue.
+Ticket#415: Landing Report
+
+22092017
+Ticket#420: New - Inquiry Service Order Receipts
+Ticket#419: NEW - Issue Summary Report
+Ticket#418: NEW - Landing Summary report
+
+26092017
+Ticket#423:View Sales Order - Show customer item name along with actual item name.
+Ticket#424:Sales Order/Delivery/Invoice - Add Shipping Bill#, BL#, BL Date.
+Ticket#425:New Report for Service Order Detail - Show material requirement list.
+Ticket#426:Prepare Purchase/Service Order - Show Balance quantity, Link for current stock
+
+27092017
+Ticket#422: Filter by Customer in Search not invoiced deliveries(Invoice against sales delivery)
+Ticket#410: Return approved service order landings posted into inventory
+Ticket#431: After making Customer and Supplier payments - Paid transaction not going away from list.
+
+30092017
+Ticket#434: Direct purchase invoice not working.
+Ticket#432: Move Work Flow requests from Trigger to code
+
+01102017
+Ticket#428: Split sales delivery into 2 steps - Stuffing + Delivery
+
+05102017
+Ticket#433: Show service tax details in Service Order
+Ticket#352: Ability to create Purchase Order from Sales Order - On order qty. not considering service order items.
+
+06102017
+Ticket#439: Modify Item Data Sheet configuration to use % by weight or size
+
+09102017
+Ticket#441: Sales Order based project report similar to Dimension Detailed report
+
+11102017
+Ticket#429: Sales Order detailed inquiry similar to Dimension inquiry
+
+12102017
+Ticket#443: Service Order Issue Report in PDF
+Ticket#427: Service Order Issue - Add wastage & Round values
+
+16102017
+Ticket#436: Reference setup for Stuffing from sales order
+Ticket#427: Service Order Issue - Add wastage & Round values - Save wastage qty %
+
+18102017
+Ticket#380: Tax Invoice for export orders
+
+24102017
+Ticket#445: Remove the Exchange Variance Calculation for Sales and Purchase
+Ticket#444: Multi Step Service Order Item Issue
+Ticket#446: Save and use item service cost from inventory standard costs
+
+25102017
+Ticket#451: Show service order material issue delivery in View service order
+Ticket#450: Show total service charge & Sales order ref in View Service Order
+Ticket#449: Show service UOM in New service order entry
+
+26102017
+Ticket#453: New Sales Order status Inquiry
+Ticket#454: Stock status not considering Service Order quantity
+
+27102017
+Ticket#455: Tax Invoice for Sales - item tax not calculated properly
+Ticket#456: Consolidate Inventory specific actions into inventory module
+Ticket#405: Service Orders Inquiry - Filter by Sales Order Reference & Show Sales Order Reference Column
+
+01112017
+Ticket#459: Service Order Material Release Report
+Ticket#460: Landing Against Service Order/Purchase Order in Inventory
+
+02112017
+Ticket#461: Inquiry for Landings & Release
+
+03112017
+Ticket#462: Enhance product configuration to use any unit for length/width and auto calculate size from it
+
+06112017
+Ticket#463: Sales Order reference conflict - Unable to create Sales Order, reference no. has to be manually entered
+Ticket#458: Package quantity and Quantity validation in Sales Order entry, Delivery , Invoice
+Ticket#465: Purchase order formatting
+Ticket#466: Print landing report (in pass), Service order release (out pass) immediately after executing the action
+Ticket#467: Format In-pass & Out-pass per format provided.
+
+09112017
+Ticket#467: Format In-pass & Out-pass per format provided.
+
+18112017
+Ticket#473: Updating a sales order resets the reference serial no to old number
+
+28112017
+Ticket#475: Audittrail Inquiry
+Ticket#477: Ability to enter required quantity of work order in batch work order
+
+04122017
+Ticket#479: Customer transaction inquiry showing warning when payments are involved 
+
+08122017
+Ticket#482: Print service order in Excel
+
+12122017
+Ticket#483: Wrong order Total in Outstanding Service Order Inquiry
+Ticket#484: Service Order Report Enhancement - Material planning details
+
+13122017
+Ticket#484: Service Order Report Enhancement - Material planning details
+
+15122017
+Ticket#485: Service order delivery not getting into the Work Flow block
+
+16122017
+Ticket#486: Increase number of decimals in stock master management
+Ticket#487: Use 5 decimals in Service Order Quantity calculation to reduce error factor in total quantity
+Ticket#488: Report - Release service order materials - Remove grouping
+Ticket#490: Wrong access prev associated with "Release service order materials"
+Ticket#493: Additional Service Order PDF report without prices
+
+18122017
+Ticket#496: Service order delivery report - Out Pass - Print duplicate copy in bottom half
+Ticket#501: Disallow issuing more quantity than planned in material list
+Ticket#502: Show issue date as a column in delivery against material issue
+Ticket#503: Make previous list of all transactions in the descending order by default, including OutPass
+Ticket#494: Audit Trail action not entered for Service Order and Service Order issue
+
+20122017
+Ticket#504: Restructure Issue items to service order screen(+view issue, print issue)
+Ticket#507: Combine same item and quantitiets in Service order outpass
+Ticket#505: Modify Quick view of Service Order.(Partial)
+Ticket#506: New report with cumulative service order details
+
+22122017
+Ticket#510: Remove existing default T&C from order screens
+Ticket#508: Ability to print inventory location transfer as outpass
+Ticket#511: Service Order Receipt Inquiry - Show amount and 80% column
+
+28122017
+Ticket#512: On paying advance against SO Receipt update the same in SO Receipt
+Ticket#513: Print service order receipts as In Pass
+Ticket#514: Show Sales Order Reference in column in Approval list
+Ticket#515: Round off total in Service Order Recipts Inquiry
+Ticket#517: Ability to raise Service Order for Raw Materials as well
+
+29122017
+Ticket#518: On voiding a service order advance payment, update the service order receipt table to cancel the payment link
+Ticket#519: Auto-calculate weight for line items in Direct Service Order entry
+Ticket#520: Weight not saved on receiving service order items
+Ticket#521: Ability to print SO Receipt (In pass) immediately on receiving items
+Ticket#522: Auto-calculate weight for line items in Direct Purchase Order entry
+Ticket#523: Service order items repeating on creating service order from Sales Order for Raw Material Class
+Ticket#516: Enable Mobile API for Classic Coir
+
+30122017
+Ticket#524: Show service order status %
+Ticket#525: Show progress % in Purchase Order Inquiry
+Ticket#526: Show required by column in PO inquiry & outstanding PO search
+
+01012018
+Ticket#528: Service order inquiry report changes
+
+02012018
+Ticket#531: Show person name/project/sales order info against Service Order Issue in Inbox
+Ticket#530: Show wastage % in Issued item list
+Ticket#529: New Custom Service Order Report
+Ticket#532: Sales order reference being lost on updating a purchase order
+
+03012018
+Ticket#533: Unable to deliver already partially delivered sales order
+Ticket#535: Project inquiry showing wrong progress %
+Ticket#534: Project detailed view showing wrong sales order line items
+Ticket#536: Sales order list view not showing up partially delivered Sales Orders
+
+06012018:
+Ticket#538: Format GRN PDF
+Ticket#544: Ability to print In Pass immediately after receiving PO items
+
+09012018
+Ticket#540: Service order invoice void not resetting the delivery to be invooicable again
+Ticket#550: Service order search with Sales reference throwing sql exception
+Ticket#548: Show issue# & delivery reference in Deliveries table of Quick view of service order
+Ticket#549: Quick view of sales order - Service order details table - wrong supplier column values
+
+10012018
+Ticket#Modify Quick view of Service Order
+	
+10012018
+Ticket#551: Service Order receipts - sort by receipt number in descending order
+
+18012018
+Ticket#555: Service order - total ordered quantity wrong
+Ticket#557: Show service issue comments in View Issue
+Ticket#556: Inventory location transfer (outpass) printing only the first item in the list
+
+22012018
+Ticket#561: New access level for Audit Trail
+Ticket#560: Show delivered quantity in Service order issue screen for already issued item list
+
+24012018
+Ticket#564: Show sales reference in SO Issue inquiry and SO Receipt Inquiry
+Ticket#563: Service order inquiry report - Show size, rate & line total
+
+25012018
+Ticket#562: Save Return Reason & Print Service Order Returns
+Ticket#558: Ability to modify service order issues
+
+29012018
+Ticket#566: Delivery against material issue not considering wastage
+Ticket#565: Service Order Issue PDF not adding wastage to issued quantity
+
+30012018
+Ticket#553: Ability to modify service order receipts
+
+31012018
+Ticket#567: Additional fields in Issue Report - New so delivery report
+
+01022018
+Ticket#559: Ability to modify service order Deliveries
+
+02022018
+Ticket#570: Ability to handle closed service orders in Outstanding service order maintenance
+
+05022018
+Ticket#572: Stock Master Report
+
+06022018
+Ticket#575: Sales order to Service Order showing wrong ordered quantity
+Ticket#573: Service Order settlement report
+Ticket#576: Show PO Reference Number in Supplier Invoices page
+
+07022018
+Ticket#580: Service order from sales Order taking wrong item and quantity for Raw Materials
+Ticket#579: Show Service Order Reference in Search Service Orders for Service Invoice
+
+08022018
+Ticket#583: Stuffing against Sales order not updaing Quantity value if Package value greater than 0
+
+12022018
+Ticket#571: Handle Additional services in Service Order
+
+13022018
+Ticket#590: Service delivery and issue report not filtering data
+
+14022018
+Ticket#591: Service Order issue & delivery report - Separate delivery/issue/unit into columns
+
+15022018
+Ticket#593: Show tax details in Service Order settlement report
+Ticket#592: Show Purchase Order/Service Order/Work Order details in Quick View of Min. Sales Order
+
+19022018
+Ticket#600: Service order settlement report - Shows advance amount repetitively
+
+23022018
+Ticket#606: Multi page PO GRN printing wrongly
+
+06032018
+Ticket#621: Unable to deliver items against issue for service order
+
+08032018
+Ticket#624: Ability to receive any weight in service order receipt
+
+13032018
+Ticket#627: Service order goods receipt report
+
+17032018
+Ticket#641: Service order goods receipt report - Re-order fields
+Ticket#615: Do not consider service items for order progress calculation in Service Order Inquiry
+Ticket#614: Do not consider service items in 80% calculation for service order advance
+
+11042018
+Ticket#607: SMS integration - With permanent SMS account
+
+13042018
+Ticket#664: Deliver items against service order issue not considering wastage for delivery listing
+Ticket#666: Service order settlement report showing wrong total in material delivery
+
+15042018
+1. Ticket#663: Text Message Management interface
+
+30042019
+Bug #43:Payments to Employees - Gross column not showing correct value when holiday wages are present
+Bug #44:Wrong data in Salary Payment Register report
